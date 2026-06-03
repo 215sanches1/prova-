@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- FORMULÁRIO DE LOGIN -->
+        <div class="form-container" id="loginForm">
+            <h2>Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit">Entrar</button>
+            </form>
+            <p class="toggle-form">Não tem conta? <a href="#" onclick="toggleForms()">Cadastre-se</a></p>
+        </div>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <div class="form-container hidden" id="signupForm">
+            <h2>Cadastro</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Nome:</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Senha:</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirm">Confirmar Senha:</label>
+                    <input type="password" id="signupConfirm" required>
+                </div>
+                <button type="submit">Cadastrar</button>
+            </form>
+            <p class="toggle-form">Já tem conta? <a href="#" onclick="toggleForms()">Faça login</a></p>
+        </div>
+
+        <!-- ÁREA DE SUCESSO E GERENCIADOR DE TAREFAS -->
+        <div class="dashboard hidden" id="dashboard">
+            <div class="dashboard-header">
+                <h2 id="welcomeMessage">Bem-vindo!</h2>
+                <button onclick="logout()" class="logout-btn">Sair</button>
+            </div>
+
+            <!-- SEÇÃO DE TAREFAS -->
+            <div class="tasks-section">
+                <h3>Minhas Tarefas</h3>
+                
+                <div class="add-task">
+                    <input type="text" id="taskInput" placeholder="Digite uma nova tarefa...">
+                    <select id="taskPriority">
+                        <option value="baixa">Baixa Prioridade</option>
+                        <option value="média">Média Prioridade</option>
+                        <option value="alta">Alta Prioridade</option>
+                    </select>
+                    <button onclick="addTask()">Adicionar</button>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterTasks('todas')">Todas</button>
+                    <button class="filter-btn" onclick="filterTasks('pendentes')">Pendentes</button>
+                    <button class="filter-btn" onclick="filterTasks('concluidas')">Concluídas</button>
+                    <button class="filter-btn" onclick="filterTasks('alta')">Alta Prioridade</button>
+                    <button class="filter-btn" onclick="filterTasks('média')">Média Prioridade</button>
+                    <button class="filter-btn" onclick="filterTasks('baixa')">Baixa Prioridade</button>
+                </div>
+
+                <!-- ESTATÍSTICAS -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalTasks">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="completedTasks">0</span>
+                        <span class="stat-label">Concluídas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="pendingTasks">0</span>
+                        <span class="stat-label">Pendentes</span>
+                    </div>
+                </div>
+
+                <div id="tasksList" class="tasks-list">
+                    <p class="no-tasks">Nenhuma tarefa ainda. Crie uma para começar!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EDIÇÃO DE TAREFA -->
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <h3>Editar Tarefa</h3>
+            <input type="text" id="editTaskInput" placeholder="Descrição da tarefa...">
+            <select id="editTaskPriority">
+                <option value="baixa">Baixa Prioridade</option>
+                <option value="média">Média Prioridade</option>
+                <option value="alta">Alta Prioridade</option>
+            </select>
+            <textarea id="editTaskDescription" placeholder="Descrição detalhada (opcional)" rows="3"></textarea>
+            <input type="text" id="editTaskRealizadoPor" placeholder="Quem realizou o atendimento? (opcional)">
+            <div class="modal-buttons">
+                <button class="save-btn" onclick="saveEditTask()">Salvar</button>
+                <button class="cancel-btn" onclick="closeEditModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
